@@ -52,7 +52,6 @@
     }
     header .header-left { display: flex; align-items: center; gap: 0.75rem; }
     header .date { font-size: 0.95rem; font-weight: normal; }
-    .preload-status { font-size: 0.75rem; background-color: rgba(255,255,255,0.2); padding: 0.2rem 0.6rem; border-radius: 4px; font-weight: normal; }
     .panel-toggle-btn {
       background: rgba(255,255,255,0.15); border: none; border-radius: 8px;
       padding: 0.5rem 0.9rem; color: white; font-size: 0.9rem; font-weight: bold;
@@ -243,7 +242,6 @@
   <header>
     <div class="header-left">
       <span>Ling 6 청취 체크</span>
-      <span id="preload-indicator" class="preload-status">음원 로딩 중...</span>
     </div>
     <div style="display:flex;align-items:center;gap:0.75rem;">
       <span class="date" id="header-date"></span>
@@ -498,8 +496,7 @@
       // ── 오디오 초기화 (Base64 내장) ──
       async preloadAudioFiles() {
         const indicator = document.getElementById('preload-indicator');
-        indicator.textContent = '음원 준비 완료';
-        indicator.style.background = 'rgba(209,250,229,0.3)';
+        // 음원 준비 완료 (표시 없음)
       },
 
       updateHeaderDate() {
@@ -683,5 +680,11 @@
 
     document.addEventListener('DOMContentLoaded', () => appLogic.init());
   </script>
+
+  <!-- 푸터 -->
+  <footer style="text-align:center; padding:0.5rem 1rem; font-size:0.78rem; color:#9CA3AF; border-top:1px solid #E5E7EB; background:#F9FAFB; flex-shrink:0;">
+    Developed by Jieun Yoon &nbsp;&middot;&nbsp; 2026
+  </footer>
+
 </body>
 </html>
